@@ -1,0 +1,96 @@
+<script>
+  let currentUser = null;
+  const loading = document.getElementById('loadingScreen');
+
+  function handleLogin(e) {
+    e.preventDefault();
+    loading.classList.remove('hidden');
+    const code = document.getElementById('loginCode').value;
+    const pass = document.getElementById('loginPassword').value;
+
+    google.script.run.withSuccessHandler(res => {
+      loading.classList.add('hidden');
+      if(res.success) {
+        currentUser = res.user;
+        document.getElementById('loginSection').classList.add('hidden');
+        document.getElementById('mainApp').classList.remove('hidden');
+        document.getElementById('displayUserName').textContent = currentUser.fullName;
+        renderMenu();
+        loadView('orders');
+      } else {
+        Swal.fire('Алдаа', res.message, 'error');
+      }
+    }).authenticateUser(code, pass);
+  }
+
+  function renderMenu() {
+    const menu = document.getElementById('navMenu');
+    if(currentUser.role === 'Admin') {
+      menu.innerHTML = `
+        <li><a href="#" onclick="loadView('orders')" id="menu-orders"><i class="fas fa-list"></i> Захиалгын жагсаалт</a></li>
+        <li><a href="#" onclick="loadView('products')" id="menu-products"><i class="fas fa-box"></i> Барааны мэдээлэл</a></li>
+        <li><a href="#" onclick="loadView('staff')" id="menu-staff"><i class="fas fa-users"></i> Ажилтны мэдээлэл</a></li>
+      `;
+    } else {
+      menu.innerHTML = `
+        <li><a href="#" onclick="loadView('create-order')" id="menu-create-order"><i class="fas fa-plus"></i> Захиалга гаргах</a></li>
+        <li><a href="#" onclick="loadView('orders')" id="menu-orders"><i class="fas fa-list"></i> Миний захиалгууд</a></li>
+      `;
+    }
+  }
+
+  function loadView(view) {
+    document.querySelectorAll('.nav-menu a').forEach(el => el.classList.remove('active'));
+    document.getElementById('menu-'+view).classList.add('active');
+    
+    const content = document.getElementById('contentArea');
+    const title = document.getElementById('pageTitle');
+    loading.classList.remove('hidden');
+
+    if(view === 'orders') {
+      title.textContent = 'Захиалгын жагсаалт';
+      google.script.run.withSuccessHandler(data => {
+        let html = `<div class="glass-card" style="padding: 20px; overflow-x: auto;">
+                      <table>
+                        <tr><th>Дугаар</th><th>Ажилтан</th><th>Огноо</th><th>Төрөл</th><th>Төлөв</th><th>Үйлдэл</th></tr>`;
+        data.forEach(row => {
+          // Ажилтан зөвхөн өөрийнхийгөө харна
+          if(currentUser.role === 'Admin' || row.EmpCode == currentUser.empCode) {
+            let statusClass = row.Status === 'Хүлээгдэж буй' ? 'bg-warning' : 'bg-success';
+            html += `<tr>
+                      <td>${row.OrderID}</td><td>${row.EmpCode}</td><td>${new Date(row.Date).toLocaleDateString()}</td>
+                      <td>${row.Type}</td><td><span class="badge ${statusClass}">${row.Status}</span></td>
+                      <td><button class="btn-icon" onclick="viewOrder('${row.OrderID}')"><i class="fas fa-eye"></i></button></td>
+                     </tr>`;
+          }
+        });
+        html += `</table></div>`;
+        content.innerHTML = html;
+        loading.classList.add('hidden');
+      }).getTableData('Orders');
+    }
+    else {
+      title.textContent = 'Хөгжүүлэгдэж байна...';
+      content.innerHTML = `<div class="glass-card" style="padding: 20px;">Энэ хэсгийн UI болон CRUD үйлдлүүд хийгдэх шаардлагатай.</div>`;
+      loading.classList.add('hidden');
+    }
+  }
+
+  function refreshData() {
+    const activeId = document.querySelector('.nav-menu a.active').id.replace('menu-', '');
+    loadView(activeId);
+  }
+
+  function logout() {
+    location.reload(); // Бүх state-ийг устгаж refresh хийх
+  }
+
+  // Хуурамч захиалга харах pop-up
+  function viewOrder(id) {
+    Swal.fire({
+      title: 'Захиалга: ' + id,
+      text: 'Энд админ барааг батлах эсвэл ажилтан нууц үгээ хийж хүлээн авах цонх гарч ирнэ.',
+      background: '#19232d', color: '#fff'
+    });
+  }
+</script>
