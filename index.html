@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Ажлын хувцас олголтын систем</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <?!= include('styles'); ?>
+</head>
+<body>
+  <div id="loadingScreen" class="loading-overlay hidden">
+    <div class="spinner"></div>
+  </div>
+
+  <div id="loginSection" class="auth-container">
+    <div class="glass-card login-card">
+      <h2><span class="text-yellow">PPE</span> SYSTEM</h2>
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <i class="fas fa-user"></i>
+          <input type="text" id="loginCode" placeholder="Ажилтны код" required>
+        </div>
+        <div class="input-group">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="loginPassword" placeholder="Нууц үг (12345)" required>
+        </div>
+        <button type="submit" class="btn-primary">Нэвтрэх</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="mainApp" class="app-layout hidden">
+    <aside class="sidebar glass-panel">
+      <div class="sidebar-header">
+        <h3><span class="text-yellow">PPE</span> ADMIN</h3>
+      </div>
+      <ul class="nav-menu" id="navMenu"></ul>
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <i class="fas fa-user-circle fa-2x"></i>
+          <span id="displayUserName">Хэрэглэгч</span>
+        </div>
+        <button onclick="logout()" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Гарах</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="top-header glass-panel">
+        <h2 id="pageTitle">Нүүр</h2>
+        <button class="btn-icon" onclick="refreshData()"><i class="fas fa-sync-alt"></i></button>
+      </header>
+      <div id="contentArea" class="content-container"></div>
+    </main>
+  </div>
+  <?!= include('app'); ?>
+</body>
+</html>
