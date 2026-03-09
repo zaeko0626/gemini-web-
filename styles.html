@@ -1,0 +1,60 @@
+<style>
+  :root {
+    --bg-main: #121820; 
+    --glass-bg: rgba(25, 35, 45, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --primary-color: #2F7C8A;
+    --accent-yellow: #F2A900;
+    --text-main: #E0E6ED;
+    --text-muted: #8E9BAE;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Roboto', sans-serif; }
+  body { background-color: var(--bg-main); color: var(--text-main); }
+  h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+  .text-yellow { color: var(--accent-yellow); }
+  .hidden { display: none !important; }
+
+  .glass-card, .glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  button { cursor: pointer; border: none; border-radius: 6px; padding: 10px 16px; font-weight: 500; transition: 0.3s; }
+  .btn-primary { background: var(--primary-color); color: white; width: 100%; margin-top: 10px; }
+  .btn-primary:hover { opacity: 0.8; }
+  .btn-icon { background: transparent; color: white; font-size: 18px; }
+  .btn-logout { border: 1px solid #e74c3c; color: #e74c3c; background: transparent; width: 100%; margin-top: 15px; }
+
+  .input-group { position: relative; margin-bottom: 15px; }
+  .input-group i { position: absolute; left: 15px; top: 12px; color: var(--text-muted); }
+  .input-group input { width: 100%; padding: 10px 10px 10px 40px; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 6px; color: white; }
+
+  .auth-container { height: 100vh; display: flex; justify-content: center; align-items: center; }
+  .login-card { padding: 40px; width: 350px; text-align: center; }
+  .login-card h2 { margin-bottom: 20px; }
+
+  .app-layout { display: flex; height: 100vh; }
+  .sidebar { width: 250px; display: flex; flex-direction: column; padding: 20px; border-radius: 0; }
+  .nav-menu { list-style: none; flex: 1; margin-top: 20px; }
+  .nav-menu li a { display: block; padding: 12px; color: var(--text-muted); text-decoration: none; border-radius: 6px; margin-bottom: 5px; }
+  .nav-menu li a:hover, .nav-menu li a.active { background: var(--primary-color); color: white; }
+  
+  .main-content { flex: 1; padding: 20px; display: flex; flex-direction: column; overflow-y: auto;}
+  .top-header { display: flex; justify-content: space-between; padding: 15px; margin-bottom: 20px; }
+  
+  .loading-overlay { position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); z-index: 9999; display: flex; justify-content: center; align-items: center; }
+  .spinner { border: 4px solid #fff; border-top-color: var(--primary-color); border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; }
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+
+  /* Хүснэгтийн загвар */
+  table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+  th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--glass-border); }
+  th { color: var(--accent-yellow); font-size: 14px; }
+  td { font-size: 14px; }
+  .badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+  .bg-warning { background: #f39c12; color: #fff; }
+  .bg-success { background: #2ecc71; color: #fff; }
+</style>
